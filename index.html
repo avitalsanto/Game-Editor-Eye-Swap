@@ -214,6 +214,7 @@ let cropState={scale:1,x:0,y:0,imgW:0,imgH:0};
 let cropDragS={active:false,startX:0,startY:0,origX:0,origY:0};
 let pinchS={active:false,startDist:0,startScale:1};
 let cropCleanupFns=[];
+let confirmCropAndGoToGame=false;
 
 /* ═══ RENDER ═══ */
 function render(){
@@ -275,7 +276,17 @@ ${isCustom?'<div class="portrait-btns"><button class="upload-btn" id="adjustPort
 
 function bindEditor(){
     document.getElementById('edBackBtn').onclick=()=>{saveTexts();STATE.mode='welcome';render()};
-    document.getElementById('edStartBtn').onclick=()=>{saveTexts();STATE.mode='game';render()};
+    document.getElementById('edStartBtn').onclick=()=>{
+        saveTexts();
+        const cropView=document.getElementById('cropView');
+        if(cropView&&cropView.classList.contains('active')){
+            confirmCropAndGoToGame=true;
+            confirmCrop();
+        }else{
+            STATE.mode='game';
+            render();
+        }
+    };
     document.getElementById('edShareBtn').onclick=()=>{saveTexts();shareGame()};
     document.getElementById('portraitFile').onchange=e=>{
         const f=e.target.files[0];
@@ -406,6 +417,10 @@ function confirmCrop(){
     STATE.assets.portrait=canvas.toDataURL('image/jpeg',0.85);
     cleanupCrop();
     saveTexts();
+    if(confirmCropAndGoToGame){
+        confirmCropAndGoToGame=false;
+        STATE.mode='game';
+    }
     render();
 }
 
