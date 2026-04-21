@@ -8,7 +8,7 @@
 <title>עיניים בהחלפה</title>
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Secular+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Secular+One&family=Rubik:wght@300;400;500;700;900&display=swap');
 
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;font-family:'Heebo',sans-serif;user-select:none;-webkit-user-select:none;background:#0e0e16;color:#e0e0f0}
@@ -18,12 +18,12 @@ html.mode-game body{background:#050505}
 a,button,input,textarea,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 /* ═══ WELCOME ═══ */
-#welcomeScreen{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(24px,6vmin,48px);background:#0b0b15}
-.welcome-logo{font-size:clamp(56px,12vmin,90px);line-height:1;margin-bottom:8px}
+#welcomeScreen{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(24px,6vmin,48px);background:#000}
+.welcome-logo{width:clamp(216px,55vmin,408px);max-height:48dvh;height:auto;object-fit:contain;display:block;margin:0 auto 14px;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #welcomeScreen h1{font-family:'Secular One',sans-serif;font-size:clamp(32px,6vmin,52px);margin-bottom:10px;color:#e8e4f8;font-weight:800;letter-spacing:-.5px}
 #welcomeScreen .sub{font-size:clamp(14px,1.8vmin,17px);color:#6a6e84;margin-bottom:clamp(36px,6vmin,56px);max-width:440px;line-height:1.8}
-.welcome-btns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
-@media(min-width:600px){.welcome-btns{flex-direction:row;max-width:440px;gap:16px}}
+.welcome-btns{display:flex;flex-direction:row;gap:14px;width:100%;max-width:440px}
+@media(min-width:600px){.welcome-btns{gap:16px}}
 .w-btn{padding:16px 24px;font-size:clamp(15px,1.8vmin,17px);border:none;border-radius:14px;cursor:pointer;font-weight:700;transition:transform .15s,box-shadow .2s;font-family:inherit;letter-spacing:.3px;width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px}
 .w-btn:active{transform:scale(.96)}
 .w-btn-play{background:rgba(255,255,255,.05);color:#9a9ab0;border:1px solid rgba(255,255,255,.08)}
@@ -105,14 +105,14 @@ input[type="file"]{display:none}
 .grain{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;opacity:0.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px 128px}
 .vignette{position:absolute;top:0;left:0;right:0;bottom:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.65) 100%)}
 .title-wrap{position:absolute;top:32px;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-.game-title{font-family:'Secular One',sans-serif;font-size:1.8rem;color:#fff;position:relative;letter-spacing:2px}
-.game-title-sub{font-family:'Heebo',sans-serif;font-size:0.65rem;letter-spacing:4px;opacity:0.7;font-weight:300}
+.game-title{font-family:'Rubik',sans-serif;font-size:1.8rem;color:#fff;position:relative;letter-spacing:1px;font-weight:700}
+.game-title-sub{font-family:'Rubik',sans-serif;font-size:0.65rem;letter-spacing:3px;opacity:0.7;font-weight:300}
 .drag-zone{position:absolute;left:0;width:100%;height:14%;top:calc(36% - 17px);z-index:10}
 .strip-frame{position:relative;width:100%;height:100%;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.7),0 2px 8px rgba(0,0,0,0.5)}
 .strip-reel{display:flex;flex-direction:column;position:absolute;top:0;left:0;width:100%;will-change:transform;-webkit-transform:translateZ(0);transform:translateZ(0)}
 .strip-reel img{width:100%;height:var(--frame-h);object-fit:cover;display:block;flex-shrink:0;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .bottom-ui{position:absolute;bottom:0;left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:center;padding-bottom:max(32px,env(safe-area-inset-bottom,24px));gap:12px;pointer-events:none}
-.floating-btn{padding:14px 44px;background:transparent;color:#fff;font-weight:700;font-size:1.15rem;font-family:'Heebo',sans-serif;border:1.5px solid rgba(255,255,255,0.5);border-radius:40px;cursor:pointer;position:relative;pointer-events:auto;-webkit-tap-highlight-color:transparent;overflow:hidden;letter-spacing:1px;transition:all 0.3s ease;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(255,255,255,0.06)}
+.floating-btn{padding:14px 44px;background:transparent;color:#fff;font-weight:700;font-size:1.15rem;font-family:'Rubik',sans-serif;border:1.5px solid rgba(255,255,255,0.5);border-radius:40px;cursor:pointer;position:relative;pointer-events:auto;-webkit-tap-highlight-color:transparent;overflow:hidden;letter-spacing:1px;transition:all 0.3s ease;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(255,255,255,0.06)}
 .floating-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.7);transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,255,255,0.08)}
 .floating-btn:active{transform:translateY(1px) scale(0.97);background:rgba(255,255,255,0.18)}
 .floating-btn .btn-shine{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.15) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
@@ -129,15 +129,9 @@ input[type="file"]{display:none}
 @keyframes confettiFall{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(0.3)}}
 .loading-screen{position:absolute;top:0;left:0;right:0;bottom:0;z-index:50;background:#0c0a09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity 0.5s ease}
 .loading-screen.done{opacity:0;pointer-events:none}
-.loading-text{font-family:'Secular One',sans-serif;font-size:1.2rem;opacity:0.7}
+.loading-text{font-family:'Rubik',sans-serif;font-size:1.2rem;opacity:0.7}
 .loading-bar{width:120px;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
 .loading-bar-fill{height:100%;background:#fff;border-radius:2px;width:0%;transition:width 0.2s}
-.corner{position:absolute;z-index:5;width:24px;height:24px;pointer-events:none;opacity:0.15}
-.corner::before,.corner::after{content:'';position:absolute;background:#fff}
-.corner.tl{top:16px;left:16px}.corner.tl::before{top:0;left:0;width:24px;height:1px}.corner.tl::after{top:0;left:0;width:1px;height:24px}
-.corner.tr{top:16px;right:16px}.corner.tr::before{top:0;right:0;width:24px;height:1px}.corner.tr::after{top:0;right:0;width:1px;height:24px}
-.corner.bl{bottom:16px;left:16px}.corner.bl::before{bottom:0;left:0;width:24px;height:1px}.corner.bl::after{bottom:0;left:0;width:1px;height:24px}
-.corner.br{bottom:16px;right:16px}.corner.br::before{bottom:0;right:0;width:24px;height:1px}.corner.br::after{bottom:0;right:0;width:1px;height:24px}
 </style>
 </head>
 <body>
@@ -229,7 +223,7 @@ function render(){
 /* ═══ WELCOME ═══ */
 function renderWelcome(){
     return `<div id="welcomeScreen">
-<div class="welcome-logo">👀</div>
+<img class="welcome-logo" src="https://static.wixstatic.com/media/b4f4e1_f3d77d802f3d4b229e722ae0b3ae5dd9~mv2.png" alt="עיניים בהחלפה" draggable="false">
 <h1>עיניים בהחלפה</h1>
 <p class="sub">העלה תמונה והחלף עליה עיניים מצחיקות!</p>
 <div class="welcome-btns">
@@ -440,7 +434,6 @@ function renderGame(){
 <button class="back-to-editor" id="backBtn">← עריכה</button>
 <div class="game-wrapper"><div class="game-container" id="gameContainer">
 <div class="loading-screen" id="loadingScreen"><div class="loading-text">טוען...</div><div class="loading-bar"><div class="loading-bar-fill" id="loadingBar"></div></div></div>
-<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <div class="title-wrap"><div class="game-title">${esc(STATE.texts.title)}</div><div class="game-title-sub">${esc(STATE.texts.subtitle)}</div></div>
 <img src="${STATE.assets.portrait}" class="base-portrait" id="portrait">
 <div class="grain"></div><div class="vignette"></div>
